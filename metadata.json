@@ -1,0 +1,6 @@
+{
+  "name": "Remix: Augmented Image",
+  "description": "Generate images, Flash annotates them, and records the interaction in a collective 'Lesson Book'.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

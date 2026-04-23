@@ -1,0 +1,42 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+       return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function isValidLesson(data) {
+      return data.keys().hasAll(['anonymousAction', 'aiSummary', 'createdAt', 'userId']) &&
+             data.keys().size() == 4 &&
+             data.anonymousAction is string && data.anonymousAction.size() <= 500 &&
+             data.aiSummary is string && data.aiSummary.size() <= 2000 &&
+             data.createdAt == request.time &&
+             data.userId == request.auth.uid;
+    }
+
+    match /lessons/{lessonId} {
+      // The Lesson Book is a public library of knowledge
+      allow list: if true;
+      allow get: if true;
+      
+      // Only authenticated users can contribute "lessons"
+      allow create: if isSignedIn() && isValidId(lessonId) && isValidLesson(incoming());
+      
+      // Lessons are historical records and cannot be altered or deleted to maintain integrity
+      allow update, delete: if false;
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "entities": {
+    "Lesson": {
+      "title": "Lesson",
+      "description": "A simplified, anonymous record of an AI interaction for educational refinement.",
+      "type": "object",
+      "properties": {
+        "anonymousAction": {
+          "type": "string",
+          "description": "The anonymized user query or action."
+        },
+        "aiSummary": {
+          "type": "string",
+          "description": "A summary of the AI's synthesis/response."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The time the lesson was recorded."
+        },
+        "userId": {
+          "type": "string",
+          "description": "The UID of the user who initiated the action (kept private)."
+        }
+      },
+      "required": ["anonymousAction", "aiSummary", "createdAt", "userId"]
+    }
+  },
+  "firestore": {
+    "lessons": {
+      "schema": "Lesson",
+      "description": "Collective repository of educational interactions."
+    }
+  }
+}
